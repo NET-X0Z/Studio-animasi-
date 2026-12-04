@@ -1,27 +1,27 @@
 # Studio Animasi
 
-Editor animasi stickman 2D berbasis web, dibuat agar nyaman digunakan dari browser Android maupun desktop.
+Editor animasi 2D berbasis web yang dirancang untuk Android dan desktop.
 
-## Fitur awal
-- Kanvas 16:9 untuk mengatur pose stickman.
-- Gerakkan titik kepala, tangan, siku, pinggul, lutut, dan kaki dengan sentuhan atau mouse.
-- Tambah dan duplikat frame.
-- Playback dengan pengaturan FPS.
-- Onion skin dan garis bantu.
-- Simpan proyek di penyimpanan browser atau buka file proyek JSON.
-- Ekspor animasi ke WebM jika browser mendukung MediaRecorder.
-- PWA dan cache offline dasar.
+## Fitur versi 0.3
+- Format kanvas 16:9, 9:16, dan 1:1.
+- Beberapa scene dalam satu proyek.
+- Pustaka karakter sederhana: manusia kartun, robot, kucing, dan anjing.
+- Banyak karakter dalam satu scene; pilih karakter dari daftar dan geser pada kanvas.
+- Timeline frame dasar, duplikasi, hapus, dan playback.
+- Latar warm studio, langit, malam, dan putih.
+- Mode kode JavaScript untuk menghasilkan frame gerakan.
+- Simpan lokal, ekspor/impor proyek melalui JSON.
+- Ekspor video WebM menggunakan MediaRecorder browser.
+- PWA dengan cache offline dasar.
 
 ## Menjalankan
-Buka `index.html` melalui GitHub Pages atau server statis. Tidak memerlukan backend maupun API key.
+Aktifkan GitHub Pages melalui Settings → Pages → Deploy from a branch → main → /(root).
 
-## GitHub Pages
-1. Buka **Settings → Pages**.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch **main** dan folder **/(root)**, lalu Save.
-4. Tunggu proses deployment selesai.
+URL: https://net-x0z.github.io/Studio-animasi-/
 
-URL situs biasanya: https://net-x0z.github.io/Studio-animasi-/
-
-## Catatan
-Ini adalah versi awal. Penyimpanan proyek saat ini berada di browser perangkat yang digunakan. Ekspor video menggunakan WebM; dukungan format dapat berbeda antar-browser.
+## Catatan teknis
+- Proyek disimpan di localStorage browser perangkat ini. Unduh JSON sebagai cadangan.
+- Ekspor video saat ini menghasilkan WebM, bukan MP4. Kompatibilitas MediaRecorder bergantung pada browser.
+- Karakter saat ini adalah aset vektor sederhana yang dibuat dengan Canvas; belum mendukung rigging tulang, impor SVG/PNG, dialog, atau audio.
+- Mode kode menjalankan JavaScript lokal melalui Function constructor. Jalankan hanya skrip yang kamu pahami dan percayai.
+- Ini fondasi editor yang dapat dikembangkan, bukan pengganti penuh software animasi profesional.
