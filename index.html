@@ -60,16 +60,16 @@
   </div>
   <div id="characterInspector" class="inspector-content" hidden>
    <label class="field">Character name<input id="characterName" maxlength="28"></label>
-   <label class="field">Character type<select id="characterType"><option value="person">Cartoon person</option><option value="robot">Robot</option><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
+   <label class="field">Character type<select id="characterType"><option value="person">Cartoon person</option><option value="robot">Robot</option><option value="cat">Cat</option><option value="dog">Dog</option><option value="fox">Fox</option><option value="rabbit">Rabbit</option><option value="alien">Alien</option><option value="knight">Knight</option></select></label>
    <label class="field">Main color<input id="characterColor" type="color" value="#e0a36b"></label>
    <label class="field">Size <input id="characterScale" type="range" min="0.55" max="1.6" step="0.05" value="1"></label>
-   <button class="wide" id="removeCharacter">Remove character</button>
+   <div class="rig-controls"><div class="rig-title">RIG CONTROLS <span>POSE / FRAME</span></div><label class="field">Left arm <input id="rigLeftArm" type="range" min="-150" max="150" value="-35"></label><label class="field">Right arm <input id="rigRightArm" type="range" min="-150" max="150" value="35"></label><label class="field">Left leg <input id="rigLeftLeg" type="range" min="-90" max="90" value="-15"></label><label class="field">Right leg <input id="rigRightLeg" type="range" min="-90" max="90" value="15"></label></div><button class="wide" id="saveCharacterLibrary">Save to Character Library</button><button class="wide" id="removeCharacter">Remove character</button>
    <p class="hint">Drag the selected character on the stage to change its position.</p>
   </div>
   <div class="right-bottom"><span class="ready-dot"></span>Ready <span id="version">v0.3</span></div>
  </aside>
 </div>
 </div>
-<div id="toast" class="toast" role="status"></div>
+<section id="characterLibrary" class="library-overlay" hidden><div class="library-dialog"><div class="library-header"><div><small>ASSET LIBRARY</small><h2>Character Library</h2><p>Pilih karakter bawaan atau karakter yang pernah kamu simpan.</p></div><button id="closeLibrary" class="library-close">×</button></div><div class="library-tabs"><span>BUILT-IN CHARACTERS</span><span id="savedLibraryCount">0 SAVED</span></div><div id="libraryGrid" class="library-grid"></div><div class="library-footer"><span>Karakter yang ditambahkan masuk ke scene aktif.</span><button id="cancelLibrary" class="btn">Tutup</button></div></div></section><div id="toast" class="toast" role="status"></div>
 <script src="./app.js"></script>
 </body></html>
