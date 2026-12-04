@@ -1,107 +1,63 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#202124">
-  <meta name="description" content="Studio Animasi — editor stickman 2D berbasis frame dan kode.">
-  <title>Studio Animasi</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202124"><meta name="description" content="Studio animasi 2D multi-karakter berbasis web.">
+<title>Studio Animasi</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Studio Animasi">
-      <span class="brand-mark">SA</span>
-      <span class="brand-name">Studio Animasi <small>2D ANIMATION WORKSPACE</small></span>
-    </a>
-    <div class="project-name"><span class="live-dot"></span><span>Untitled project</span><span class="save-state" id="saveState">Local project</span></div>
-    <div class="top-actions">
-      <button class="button button-subtle" id="newProjectBtn">New</button>
-      <button class="button button-primary" id="exportBtn">Export video</button>
-    </div>
-  </header>
-
-  <main class="app-shell">
-    <section class="editor-column">
-      <div class="workspace-toolbar">
-        <div class="mode-switch" role="tablist" aria-label="Editor mode">
-          <button class="mode-tab active" id="visualModeBtn" role="tab" aria-selected="true">Visual editor</button>
-          <button class="mode-tab" id="codeModeBtn" role="tab" aria-selected="false">Code editor</button>
-        </div>
-        <div class="toolbar-right">
-          <button class="tool-button" id="onionToggle" aria-pressed="true">Onion skin <kbd>O</kbd></button>
-          <button class="tool-button" id="gridToggle" aria-pressed="true">Grid <kbd>G</kbd></button>
-          <span class="toolbar-divider"></span>
-          <button class="tool-button" id="saveBtn">Save project</button>
-        </div>
-      </div>
-
-      <section class="stage-area" id="visualWorkspace">
-        <div class="stage-heading"><span>SCENE 01</span><span id="stageStatus">FRAME 001 / 001</span></div>
-        <div class="stage-wrap">
-          <canvas id="stage" width="960" height="540" aria-label="Kanvas animasi stickman"></canvas>
-          <div class="canvas-hint" id="stageHint">Select a joint and drag to pose</div>
-        </div>
-        <div class="transport-bar">
-          <div class="transport-controls">
-            <button class="transport-button" id="firstFrameBtn" title="First frame">|◀</button>
-            <button class="transport-button play-control" id="playBtn" title="Play">▶</button>
-            <button class="transport-button" id="lastFrameBtn" title="Last frame">▶|</button>
-          </div>
-          <div class="playback-meta"><label>FPS <input id="fpsInput" type="number" min="1" max="30" value="12"></label><span id="frameCount">1 frame</span></div>
-        </div>
-      </section>
-
-      <section class="code-workspace" id="codeWorkspace" hidden>
-        <div class="code-heading">
-          <div><span class="eyebrow">JAVASCRIPT</span><h1>Motion script</h1><p>Write a script that generates animation frames.</p></div>
-          <button class="button button-primary" id="runCodeBtn">Run script</button>
-        </div>
-        <div class="code-editor-wrap">
-          <div class="code-gutter" id="codeGutter">1</div>
-          <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript animation code"></textarea>
-        </div>
-        <div class="code-footer"><span id="codeMessage">API: api.pose(), api.frame(), api.repeat()</span><span>JavaScript · local execution</span></div>
-      </section>
-
-      <section class="timeline-panel">
-        <div class="timeline-header">
-          <div><span class="eyebrow">SEQUENCE</span><h2>Timeline</h2></div>
-          <div class="timeline-actions">
-            <button class="button button-small" id="addFrameBtn">＋ Add frame</button>
-            <button class="button button-small" id="duplicateFrameBtn">Duplicate</button>
-            <button class="button button-small button-danger" id="deleteFrameBtn">Delete</button>
-          </div>
-        </div>
-        <div class="timeline-track" id="timeline"></div>
-        <div class="timeline-footer"><span>FRAME STRIP</span><span id="timelineLabel">Frame 1 selected</span></div>
-      </section>
-    </section>
-
-    <aside class="inspector">
-      <div class="inspector-heading"><span class="eyebrow">INSPECTOR</span><h2>Scene properties</h2></div>
-      <div class="inspector-section">
-        <div class="section-heading">Character</div>
-        <button class="wide-button" id="resetPoseBtn">Reset current pose</button>
-        <p class="help-text">Drag the small control points on the canvas to change the character's pose.</p>
-      </div>
-      <div class="inspector-section">
-        <div class="section-heading">Display</div>
-        <label class="check-row"><span>Onion skin</span><input id="onionCheck" type="checkbox" checked></label>
-        <label class="check-row"><span>Canvas grid</span><input id="gridCheck" type="checkbox" checked></label>
-      </div>
-      <div class="inspector-section">
-        <div class="section-heading">Project files</div>
-        <button class="wide-button" id="downloadProjectBtn">Download project JSON</button>
-        <button class="wide-button" id="loadBtn">Import project JSON</button>
-        <input id="fileInput" type="file" accept="application/json,.json" hidden>
-      </div>
-      <div class="inspector-bottom"><span class="status-indicator"></span><span>Ready</span><span class="version">v0.2</span></div>
-    </aside>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js"></script>
-</body>
-</html>
+<header class="topbar">
+ <a class="brand" href="./"><span class="brand-mark">SA</span><span>STUDIO ANIMASI<small>2D PRODUCTION WORKSPACE</small></span></a>
+ <div class="project-title"><span class="dot"></span><span id="projectName">Untitled film</span><span id="saveState">Unsaved</span></div>
+ <div class="top-actions"><button class="btn quiet" id="newProject">New</button><button class="btn" id="saveProject">Save</button><button class="btn primary" id="exportVideo">Export video</button></div>
+</header>
+<div class="layout">
+ <aside class="left-panel">
+  <div class="panel-head"><span>PROJECT</span><button class="icon-btn" id="addScene" title="Add scene">+</button></div>
+  <div id="sceneList" class="scene-list"></div>
+  <div class="panel-head character-head"><span>CHARACTERS</span><button class="icon-btn" id="addCharacter" title="Add character">+</button></div>
+  <div id="characterList" class="character-list"></div>
+  <div class="panel-foot">LOCAL PROJECT · V0.3</div>
+ </aside>
+ <main class="main-panel">
+  <nav class="toolbar">
+   <div class="mode-switch"><button class="mode active" id="visualMode">Visual</button><button class="mode" id="codeMode">Code</button></div>
+   <div class="toolbar-tools"><label class="ratio-label">Canvas <select id="ratioSelect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></label><button class="tool" id="gridToggle" aria-pressed="true">Grid</button><button class="tool" id="onionToggle" aria-pressed="true">Onion</button></div>
+  </nav>
+  <section class="stage-section" id="visualPanel">
+   <div class="stage-meta"><span id="sceneLabel">SCENE 01 · EXT. LOCATION</span><span id="frameLabel">FRAME 001 / 001</span></div>
+   <div class="stage-holder"><canvas id="stage" width="960" height="540"></canvas><span class="stage-tip">Select a character, then drag it to move</span></div>
+   <div class="transport"><div class="transport-buttons"><button id="firstFrame" title="First frame">|◀</button><button id="play" class="play" title="Play">▶</button><button id="lastFrame" title="Last frame">▶|</button></div><label>FPS <input id="fps" type="number" min="1" max="30" value="12"></label><span id="duration">1 frame</span></div>
+  </section>
+  <section class="code-panel" id="codePanel" hidden>
+   <div class="code-head"><div><small>JAVASCRIPT</small><h1>Animation script</h1><p>Generate poses and movement using the Studio API.</p></div><button class="btn primary" id="runCode">Run script</button></div>
+   <div class="code-wrap"><pre id="lineNumbers">1</pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+   <div class="code-status" id="codeStatus">API: api.characters, api.frame(), api.repeat()</div>
+  </section>
+  <section class="timeline">
+   <div class="timeline-head"><div><small>ANIMATION</small><h2>Timeline</h2></div><div class="timeline-actions"><button class="btn small" id="addFrame">＋ Frame</button><button class="btn small" id="duplicateFrame">Duplicate</button><button class="btn small danger" id="deleteFrame">Delete</button></div></div>
+   <div id="timelineTracks" class="timeline-tracks"></div>
+   <div class="timeline-bottom"><span>FRAME SEQUENCE</span><span id="timelineInfo">Frame 1 selected</span></div>
+  </section>
+ </main>
+ <aside class="right-panel">
+  <div class="right-head"><small>INSPECTOR</small><h2 id="inspectorTitle">Scene properties</h2></div>
+  <div id="sceneInspector" class="inspector-content">
+   <label class="field">Scene name<input id="sceneName" value="Scene 01"></label>
+   <label class="field">Background<select id="background"><option value="paper">Warm studio</option><option value="sky">Blue sky</option><option value="night">Night</option><option value="white">White</option></select></label>
+   <p class="hint">Scenes keep their own characters, frames and canvas format.</p>
+  </div>
+  <div id="characterInspector" class="inspector-content" hidden>
+   <label class="field">Character name<input id="characterName" maxlength="28"></label>
+   <label class="field">Character type<select id="characterType"><option value="person">Cartoon person</option><option value="robot">Robot</option><option value="cat">Cat</option><option value="dog">Dog</option></select></label>
+   <label class="field">Main color<input id="characterColor" type="color" value="#e0a36b"></label>
+   <label class="field">Size <input id="characterScale" type="range" min="0.55" max="1.6" step="0.05" value="1"></label>
+   <button class="wide" id="removeCharacter">Remove character</button>
+   <p class="hint">Drag the selected character on the stage to change its position.</p>
+  </div>
+  <div class="right-bottom"><span class="ready-dot"></span>Ready <span id="version">v0.3</span></div>
+ </aside>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="./app.js"></script>
+</body></html>
