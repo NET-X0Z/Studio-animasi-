@@ -1,1 +1,1 @@
-{"name":"Studio Animasi","short_name":"Animasi","start_url":"./","display":"standalone","background_color":"#0b0c12","theme_color":"#10111a","description":"Editor animasi stickman 2D gratis."}
+{"name":"Studio Animasi","short_name":"Studio Animasi","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#202124","theme_color":"#202124","description":"Studio animasi 2D multi-karakter berbasis web."}
