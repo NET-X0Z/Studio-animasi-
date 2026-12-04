@@ -6,10 +6,21 @@
 <title>Studio Animasi</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css">
 </head>
 <body>
+<section id="projectHome" class="project-home">
+ <header class="home-top"><a class="brand" href="./"><span class="brand-mark">SA</span><span>STUDIO ANIMASI<small>PROJECT WORKSPACE</small></span></a><span class="home-version">LOCAL WORKSPACE</span></header>
+ <main class="home-main">
+  <div class="home-heading"><div><p class="eyebrow">WORKSPACE</p><h1>Project</h1><p class="home-subtitle">Kelola project animasi kamu di satu tempat.</p></div><button class="btn primary create-project" id="createProject">＋ Project Baru</button></div>
+  <div class="project-toolbar"><span id="projectCount">0 PROJECT</span><span>TERSIMPAN DI PERANGKAT INI</span></div>
+  <div id="projectGrid" class="project-grid"></div>
+  <div id="emptyProjects" class="empty-projects" hidden><div class="empty-mark">＋</div><h2>Belum ada project</h2><p>Buat project pertama untuk mulai membuat animasi.</p><button class="btn primary" id="emptyCreate">Buat Project</button></div>
+ </main>
+ <footer class="home-footer">STUDIO ANIMASI <span>·</span> PROJECT MANAGER</footer>
+</section>
+<div id="editorShell" hidden>
 <header class="topbar">
  <a class="brand" href="./"><span class="brand-mark">SA</span><span>STUDIO ANIMASI<small>2D PRODUCTION WORKSPACE</small></span></a>
  <div class="project-title"><span class="dot"></span><span id="projectName">Untitled film</span><span id="saveState">Unsaved</span></div>
- <div class="top-actions"><button class="btn quiet" id="newProject">New</button><button class="btn" id="saveProject">Save</button><button class="btn primary" id="exportVideo">Export video</button></div>
+ <div class="top-actions"><button class="btn quiet" id="newProject">Projects</button><button class="btn" id="saveProject">Save</button><button class="btn primary" id="exportVideo">Export video</button></div>
 </header>
 <div class="layout">
  <aside class="left-panel">
@@ -57,6 +68,7 @@
   </div>
   <div class="right-bottom"><span class="ready-dot"></span>Ready <span id="version">v0.3</span></div>
  </aside>
+</div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script src="./app.js"></script>
