@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10111a">
+  <meta name="description" content="Studio Animasi - editor animasi stickman 2D gratis.">
+  <title>Studio Animasi</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">✦</span><span>Studio <b>Animasi</b><small>2D FRAME STUDIO</small></span></a>
+    <div class="top-actions">
+      <button class="ghost" id="newProjectBtn">Proyek baru</button>
+      <button class="primary" id="exportBtn">Ekspor WebM</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="stage-panel panel">
+      <div class="panel-heading"><div><span class="eyebrow">CANVAS</span><h1>Area kerja</h1></div><span class="status"><i></i> Siap</span></div>
+      <div class="stage-wrap">
+        <canvas id="stage" width="960" height="540" aria-label="Kanvas animasi stickman"></canvas>
+        <div class="stage-hint" id="stageHint">Seret titik sendi untuk mengubah pose</div>
+      </div>
+      <div class="transport">
+        <button class="icon-btn" id="firstFrameBtn" title="Frame pertama">|◀</button>
+        <button class="play-btn" id="playBtn" title="Putar">▶</button>
+        <button class="icon-btn" id="lastFrameBtn" title="Frame terakhir">▶|</button>
+        <label class="fps-control">FPS <input id="fpsInput" type="number" min="1" max="24" value="8"></label>
+        <span class="frame-count" id="frameCount">1 frame</span>
+      </div>
+    </section>
+    <aside class="tools-panel panel">
+      <div class="panel-heading"><div><span class="eyebrow">PROPERTIES</span><h2>Pengaturan pose</h2></div></div>
+      <p class="muted">Pilih bagian tubuh pada kanvas, lalu geser titiknya.</p>
+      <div class="tool-actions">
+        <button id="addFrameBtn" class="primary wide">＋ Tambah frame</button>
+        <button id="duplicateFrameBtn" class="ghost wide">Duplikat frame</button>
+      </div>
+      <div class="section-title">Tampilan</div>
+      <label class="toggle-row"><span>Onion skin</span><input id="onionToggle" type="checkbox" checked></label>
+      <label class="toggle-row"><span>Garis bantu</span><input id="gridToggle" type="checkbox" checked></label>
+      <div class="section-title">Berkas proyek</div>
+      <button id="saveBtn" class="ghost wide">Simpan proyek di perangkat</button>
+      <button id="loadBtn" class="ghost wide">Buka proyek JSON</button>
+      <input id="fileInput" type="file" accept="application/json,.json" hidden>
+      <p class="tip">Proyek disimpan di penyimpanan browser perangkat ini. Ekspor video tersedia dalam format WebM.</p>
+    </aside>
+    <section class="timeline-panel panel">
+      <div class="panel-heading"><div><span class="eyebrow">ANIMATION</span><h2>Timeline</h2></div><span class="muted" id="timelineLabel">Frame 1 dipilih</span></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
